@@ -33,6 +33,11 @@
           ];
 
           shellHook = ''
+            if [ ! -f .envrc ]; then
+              echo 'use flake . --impure' > .envrc
+              echo "[java-dev] Created .envrc with: use flake . --impure"
+              echo "[java-dev] Run: direnv allow"
+            fi
             export JAVA_HOME=${jdk}
             echo "[java-dev] JAVA_HOME set to $JAVA_HOME"
             echo "[java-dev] jdtls available on PATH (for Neovim LSP)."
